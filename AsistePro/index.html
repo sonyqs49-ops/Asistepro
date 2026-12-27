@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsistePro · Control de asistencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p id="mensaje" role="status" hidden></p>
+
+  <main id="aviso" class="tarjeta acceso">
+    <h1>AsistePro</h1>
+    <p id="aviso-texto">No se pudo iniciar la aplicación. Extrae todos los archivos del ZIP en una carpeta y abre index.html desde ahí.</p>
+  </main>
+
+  <main id="acceso" class="tarjeta acceso" hidden>
+    <h1>AsistePro</h1>
+    <p>Control de asistencia</p>
+    <form id="form-acceso">
+      <label id="campo-nombre" hidden>Nombre completo <input name="nombre" autocomplete="name"></label>
+      <label>Correo <input name="email" type="email" required autocomplete="email"></label>
+      <label>Contraseña <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <button id="btn-acceso">Iniciar sesión</button>
+    </form>
+    <button id="btn-modo" class="enlace" type="button">¿No tienes cuenta? Regístrate</button>
+  </main>
+
+  <div id="panel" hidden>
+    <header>
+      <strong>AsistePro</strong>
+      <span id="quien"></span>
+      <button id="btn-salir" type="button">Cerrar sesión</button>
+    </header>
+    <nav>
+      <button data-vista="lista" type="button" class="solo-admin">Pasar lista</button>
+      <button data-vista="asistencias" type="button">Asistencias</button>
+      <button data-vista="cursos" type="button">Cursos</button>
+      <button data-vista="usuarios" type="button" class="solo-admin">Usuarios</button>
+    </nav>
+
+    <section id="vista-lista" class="solo-admin" hidden>
+      <form id="form-lista">
+        <div class="tarjeta fila">
+          <label>Curso <select name="curso_id" required></select></label>
+          <label>Fecha <input name="fecha" type="date" required></label>
+        </div>
+        <div class="tabla">
+          <table>
+            <thead><tr><th>Estudiante</th><th>Estado</th><th>Observación</th></tr></thead>
+            <tbody id="lista-estudiantes"></tbody>
+          </table>
+        </div>
+        <p><button id="btn-lista">Guardar asistencia</button></p>
+      </form>
+    </section>
+
+    <section id="vista-asistencias" hidden>
+      <div id="resumen" class="tarjeta fila" hidden></div>
+      <form id="form-asistencia" class="tarjeta fila" hidden>
+        <label class="solo-admin">Estudiante <select name="user_id"></select></label>
+        <label>Curso <select name="curso_id" required></select></label>
+        <label class="solo-admin">Fecha <input name="fecha" type="date"></label>
+        <label class="solo-admin">Estado
+          <select name="estado">
+            <option value="presente">presente</option>
+            <option value="tardanza">tardanza</option>
+            <option value="falta">falta</option>
+            <option value="justificado">justificado</option>
+          </select>
+        </label>
+        <label>Observación <input name="observacion" maxlength="200"></label>
+        <button id="btn-asistencia">Guardar cambios</button>
+        <button id="btn-cancelar-asis" type="button" class="suave">Cancelar</button>
+      </form>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Fecha</th><th>Hora</th><th>Estudiante</th><th>Curso</th><th>Estado</th><th>Observación</th><th>Acciones</th></tr></thead>
+          <tbody id="lista-asistencias"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="vista-cursos" hidden>
+      <form id="form-curso" class="tarjeta fila solo-admin">
+        <label>Nombre del curso <input name="nombre" required></label>
+        <label>Hora de inicio <input name="hora_inicio" type="time" required value="08:00"></label>
+        <button id="btn-curso">Crear curso</button>
+        <button id="btn-cancelar-curso" type="button" class="suave" hidden>Cancelar</button>
+      </form>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Curso</th><th>Inicio</th><th class="solo-admin">Acciones</th></tr></thead>
+          <tbody id="lista-cursos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="vista-usuarios" class="solo-admin" hidden>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th></tr></thead>
+          <tbody id="lista-usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

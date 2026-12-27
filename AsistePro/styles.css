@@ -1,0 +1,33 @@
+:root { --azul: #173b57; --acento: #0f766e; --fondo: #f3f6f8; --borde: #d5dee5; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: #17232e; }
+[hidden] { display: none !important; }
+body:not(.es-admin) .solo-admin { display: none !important; }
+h1 { margin: 0; color: var(--azul); }
+header { display: flex; gap: 1rem; align-items: center; padding: .8rem 1.2rem; background: var(--azul); color: #fff; }
+header span { margin-left: auto; }
+nav { display: flex; gap: .5rem; padding: 1rem 1.2rem 0; }
+section { padding: 1rem 1.2rem; }
+button { font: inherit; border: 0; border-radius: 8px; padding: .55rem 1rem; background: var(--acento); color: #fff; cursor: pointer; }
+button.suave, nav button { background: #e2e9ee; color: var(--azul); }
+nav button.activo { background: var(--azul); color: #fff; }
+button.peligro { background: #b42318; }
+button.enlace { background: none; color: var(--acento); margin-top: .8rem; padding: 0; }
+td button { margin-right: .4rem; padding: .3rem .7rem; }
+input, select { font: inherit; padding: .5rem; border: 1px solid var(--borde); border-radius: 8px; width: 100%; }
+label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 1.2rem; }
+.acceso { max-width: 360px; margin: 10vh auto; }
+.acceso form { display: grid; gap: .8rem; }
+.fila { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; margin-bottom: 1rem; }
+.tabla { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.chip { padding: .15rem .6rem; border-radius: 99px; font-size: .8rem; }
+.presente { background: #d1fadf; } .tardanza { background: #fef0c7; }
+.falta { background: #fee4e2; } .justificado { background: #dbeafe; }
+#mensaje { position: fixed; right: 1rem; bottom: 1rem; margin: 0; padding: .8rem 1rem; border-radius: 8px; color: #fff; z-index: 2; }
+#mensaje.ok { background: var(--acento); } #mensaje.error { background: #b42318; }
+.estados { display: flex; gap: .9rem; }
+.estados label { flex-direction: row; align-items: center; }
+.estados input { width: auto; }
